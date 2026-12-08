@@ -54,7 +54,7 @@ export function SectionHead({
     <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
       <div className="max-w-3xl">
         {kicker && <Kicker dark={dark}>{kicker}</Kicker>}
-        <h2 id={id} className="mt-3 font-display text-[clamp(2.2rem,5.4vw,4.4rem)] font-extrabold leading-display condensed">
+        <h2 id={id} className="mt-3 h-section">
           {title}
         </h2>
         {sub && <p className={`mt-3 max-w-xl text-lg ${dark ? 'text-night-muted' : 'text-muted'}`}>{sub}</p>}
@@ -124,9 +124,11 @@ export function EmptyState({ title, body, action, icon = 'search' }: { title: st
 
 /* ── Marquee band ── */
 export function Marquee({ items, className = '', speed = 34, separator = '✦' }: { items: string[]; className?: string; speed?: number; separator?: string }) {
+  // Short words (e.g. Arabic) would leave a gap: repeat until one row is wider than any screen.
+  const filled = Array.from({ length: 4 }, () => items).flat();
   const row = (key: string) => (
     <div key={key} className="flex shrink-0 items-center" aria-hidden={key === 'b'}>
-      {items.map((it, i) => (
+      {filled.map((it, i) => (
         <span key={i} className="flex items-center">
           <span className="px-6 md:px-10">{it}</span>
           <span className="opacity-60">{separator}</span>

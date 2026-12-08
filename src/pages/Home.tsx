@@ -42,7 +42,7 @@ const countBy = (ids: string[]) => ids.reduce<Record<string, number>>((a, id) =>
 function Band() {
   const { t } = useI18n();
   return (
-    <div className="border-y border-forest bg-forest py-4 font-display text-2xl font-extrabold text-accent sm:text-3xl" aria-hidden>
+    <div className="border-y border-forest bg-forest py-3.5 font-display text-lg font-bold text-accent sm:text-xl" aria-hidden>
       <Marquee items={t.home.marquee} speed={36} separator="✦" />
     </div>
   );
@@ -73,7 +73,7 @@ function Modes() {
                 </div>
                 <div className="flex flex-1 flex-col p-5">
                   <div className="flex items-baseline justify-between">
-                    <h3 className="font-display text-4xl font-extrabold leading-display condensed">{m.title}</h3>
+                    <h3 className="font-display text-2xl font-bold">{m.title}</h3>
                     <span className="font-mono text-xs text-muted">0{i + 1}</span>
                   </div>
                   <p className="mt-3 flex-1 text-[0.98rem] text-muted">{m.body}</p>
@@ -122,7 +122,7 @@ function Categories({ counts }: { counts: Record<string, number> }) {
                       <span className="mb-2 grid h-9 w-9 place-items-center rounded-xl bg-night-ink/15 backdrop-blur">
                         <Icon name={art.icon} size={18} />
                       </span>
-                      <h3 className={`font-display font-extrabold leading-tight-x ${big ? 'text-[clamp(1.8rem,3.4vw,3rem)]' : 'text-xl'}`}>{t.categories[c.category_id]}</h3>
+                      <h3 className={`${big ? 'h-section' : 'text-xl'}`}>{t.categories[c.category_id]}</h3>
                       <p className="mt-1 text-sm text-night-ink/75">{f(t.common.listings, { n: counts[c.category_id] ?? 0 })}</p>
                     </div>
                     <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-accent text-on-accent opacity-0 transition-all duration-300 group-hover:opacity-100">
@@ -208,10 +208,10 @@ function LabTeaser() {
         <div className="grid items-center gap-12 lg:grid-cols-2">
           <div>
             <Kicker dark>{t.home.labKicker}</Kicker>
-            <h2 id="lab-title" className="mt-5 font-display text-[clamp(4.5rem,13vw,10rem)] font-extrabold leading-display text-accent condensed">
+            <h2 id="lab-title" className="mt-5 h-page text-accent">
               <SplitWords text={t.home.labTitle} inView />
             </h2>
-            <p className="mt-3 font-display text-[clamp(1.5rem,3vw,2.3rem)] font-bold leading-tight-x">{t.home.labTitleSub}</p>
+            <p className="mt-3 font-display text-[clamp(1.2rem,2vw,1.6rem)] font-semibold">{t.home.labTitleSub}</p>
             <p className="mt-6 max-w-xl text-lg text-night-muted">{t.home.labBody}</p>
             <div className="mt-8">
               <LinkButton to="/lab" variant="accentDark" size="lg" icon="arrow" magnetic>
@@ -286,7 +286,7 @@ function SwapAndGive({ freeCount }: { freeCount: number }) {
       <Reveal>
         <div className="relative flex h-full flex-col overflow-hidden rounded-[2rem] bg-sage-soft p-8 card md:p-10">
           <Kicker>{t.home.exchangeKicker}</Kicker>
-          <h2 className="mt-5 flex flex-wrap items-center gap-x-4 font-display text-[clamp(2.8rem,6vw,5rem)] font-extrabold leading-display condensed">
+          <h2 className="mt-5 flex flex-wrap items-center gap-x-4 h-section">
             <span>{t.home.exchangeTitleA}</span>
             <span className="grid h-14 w-14 place-items-center rounded-full bg-forest text-accent" aria-hidden>
               <Icon name="swap" size={26} weight={2.4} />
@@ -305,7 +305,7 @@ function SwapAndGive({ freeCount }: { freeCount: number }) {
       <Reveal delay={0.08}>
         <div className="relative flex h-full flex-col overflow-hidden rounded-[2rem] bg-accent-soft p-8 card md:p-10">
           <Kicker>{t.home.donateKicker}</Kicker>
-          <h2 className="mt-5 max-w-lg font-display text-[clamp(2.6rem,5.4vw,4.6rem)] font-extrabold leading-display condensed">
+          <h2 className="mt-5 max-w-lg h-section">
             <SplitWords text={t.home.donateTitle} inView />
           </h2>
           <p className="mt-5 max-w-md flex-1 text-lg text-ink-2">{t.home.donateBody}</p>

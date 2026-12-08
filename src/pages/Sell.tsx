@@ -84,7 +84,6 @@ export default function Sell() {
   const laptop = d.category_id === LAPTOP_CATEGORY;
   const steps: StepKey[] = useMemo(() => ['type', 'details', ...(laptop ? (['specs'] as StepKey[]) : []), 'photos', 'review'], [laptop]);
   const step = steps[Math.min(stepIdx, steps.length - 1)];
-  const theme = d.mode ? MODE_THEME[d.mode] : null;
 
   const up = <K extends keyof Draft>(k: K, v: Draft[K]) => {
     setD((x) => ({ ...x, [k]: v }));
@@ -194,17 +193,7 @@ export default function Sell() {
       <div className="pointer-events-none absolute inset-x-0 top-0 h-[420px] bg-bg-2 bg-graph" aria-hidden />
       <div className="relative mx-auto max-w-[1400px] px-5 pt-10 md:px-8">
         <Kicker>{t.sell.kicker}</Kicker>
-        <h1 className="isolate mt-4 font-display text-[clamp(4rem,13vw,11rem)] font-extrabold leading-display condensed">
-          <span className="relative inline-block">
-            <motion.span
-              className="absolute inset-x-[-0.06em] bottom-[0.06em] top-[0.18em] -z-10 -rotate-1 rounded-[0.1em] border-[3px] border-edge"
-              animate={{ backgroundColor: theme?.bg ?? 'var(--color-accent)' }}
-              transition={{ duration: 0.4 }}
-              aria-hidden
-            />
-            {t.sell.title}
-          </span>
-        </h1>
+        <h1 className="mt-3 h-page">{t.sell.title}</h1>
 
         <div className="mt-12 grid gap-10 lg:grid-cols-[260px_1fr]">
           {/* Step rail */}
@@ -639,7 +628,7 @@ function Success({ l, warn }: { l: Listing; warn: boolean }) {
           <Icon name="check" size={44} weight={2.6} />
         </motion.span>
         <motion.h1
-          className="mt-8 font-display text-[clamp(4rem,13vw,10rem)] font-extrabold leading-display condensed"
+          className="mt-8 h-page"
           initial={{ y: 30, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ delay: 0.1, duration: 0.7, ease: EASE }}

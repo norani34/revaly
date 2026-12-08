@@ -74,7 +74,7 @@ export default function Compare() {
             {t.compare.kicker}
           </Kicker>
           <div className="mt-4 flex flex-wrap items-end justify-between gap-6">
-            <h1 className="font-display text-[clamp(4rem,14vw,11rem)] font-extrabold leading-display condensed">
+            <h1 className="h-page">
               <SplitWords text={t.compare.title} />
             </h1>
             <p className="mb-4 max-w-sm font-display text-2xl font-bold leading-tight-x">{t.compare.sub}</p>

@@ -41,7 +41,7 @@ export default function Dashboard() {
         <div className="relative mx-auto flex max-w-[1400px] flex-wrap items-end justify-between gap-8 px-5 md:px-8">
           <div>
             <Kicker dark>{t.dashboard.kicker}</Kicker>
-            <h1 className="mt-4 font-display text-[clamp(2.8rem,8vw,6.5rem)] font-extrabold leading-display condensed">{f(t.dashboard.hello, { name: ME.display_name })}</h1>
+            <h1 className="mt-4 h-page">{f(t.dashboard.hello, { name: ME.display_name })}</h1>
             <p className="mt-4 text-lg text-night-muted">{t.dashboard.sub}</p>
           </div>
           <span className="grid h-24 w-24 place-items-center rounded-[1.8rem] bg-accent font-display text-5xl font-extrabold text-on-accent" aria-hidden>

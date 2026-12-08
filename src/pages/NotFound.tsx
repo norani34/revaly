@@ -12,7 +12,7 @@ export default function NotFound() {
         <span className="mx-auto grid h-20 w-20 place-items-center rounded-3xl bg-sage-soft text-sage-ink">
           <Icon name="search" size={34} />
         </span>
-        <h1 className="mt-6 font-display text-[clamp(3rem,10vw,7.5rem)] font-extrabold leading-display condensed">{t.notFound.title}</h1>
+        <h1 className="mt-6 h-page">{t.notFound.title}</h1>
         <p className="mt-4 text-xl text-muted">{t.notFound.body}</p>
         <LinkButton to="/" variant="ink" size="lg" icon="arrow" className="mt-8">
           {t.notFound.cta}

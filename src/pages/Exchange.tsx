@@ -25,18 +25,18 @@ export default function Exchange() {
         <div className="pointer-events-none absolute inset-0 bg-dots" aria-hidden />
         <div className="relative mx-auto max-w-[1400px] px-5 md:px-8">
           <Kicker>{t.exchange.kicker}</Kicker>
-          <h1 className="mt-6 grid items-center gap-x-8 font-display text-[clamp(4rem,13vw,11rem)] font-extrabold leading-display condensed md:grid-cols-[auto_auto_auto] md:justify-start">
+          <h1 className="mt-6 grid items-center gap-x-8 h-page md:grid-cols-[auto_auto_auto] md:justify-start">
             <motion.span initial={{ x: -60, opacity: 0 }} animate={{ x: 0, opacity: 1 }} transition={{ duration: 0.8, ease: EASE }}>
               {t.exchange.titleA}
             </motion.span>
             <motion.span
-              className="my-3 grid h-20 w-20 place-items-center rounded-full border-[3px] border-edge bg-surface md:h-28 md:w-28"
+              className="grid h-12 w-12 place-items-center rounded-full bg-forest text-accent md:h-14 md:w-14"
               initial={{ scale: 0 }}
               animate={{ scale: 1 }}
               transition={{ delay: 0.3, type: 'spring', stiffness: 160, damping: 14 }}
               aria-hidden
             >
-              <Icon name="swap" size={44} weight={2.6} />
+              <Icon name="swap" size={24} weight={2.4} />
             </motion.span>
             <motion.span className="text-sage-ink" initial={{ x: 60, opacity: 0 }} animate={{ x: 0, opacity: 1 }} transition={{ duration: 0.8, ease: EASE, delay: 0.15 }}>
               {t.exchange.titleB}
@@ -55,7 +55,7 @@ export default function Exchange() {
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
               <Kicker>{t.exchange.boardSub}</Kicker>
-              <h2 id="board-title" className="mt-2 font-display text-[clamp(2.4rem,6vw,4.5rem)] font-extrabold condensed">
+              <h2 id="board-title" className="mt-2 h-section">
                 {t.exchange.board}
               </h2>
             </div>
@@ -218,7 +218,7 @@ function MyRequests() {
   const mine = exchangeApi.mine();
   return (
     <section className="mt-20" aria-labelledby="mine-title">
-      <h2 id="mine-title" className="font-display text-[clamp(2.2rem,5vw,3.6rem)] font-extrabold condensed">
+      <h2 id="mine-title" className="h-section">
         {t.exchange.mine}
       </h2>
       {mine.length === 0 ? (

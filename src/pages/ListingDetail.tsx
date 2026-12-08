@@ -137,7 +137,7 @@ function Detail({ l }: { l: Listing }) {
             {art && <Icon name={art.icon} size={15} />}
             {t.categories[l.category_id] ?? l.item_type} · <span dir="auto">{l.item_type}</span>
           </p>
-          <h1 className="mt-3 font-display text-[clamp(2rem,4vw,3.2rem)] font-extrabold leading-tight-x" dir="auto">
+          <h1 className="mt-3 h-section" dir="auto">
             {l.title}
           </h1>
           <div className="mt-5 flex flex-wrap items-center gap-4">
@@ -288,7 +288,7 @@ function Detail({ l }: { l: Listing }) {
 
       {more && more.items.filter((x) => x.listing_id !== l.listing_id).length > 0 && (
         <section className="mx-auto mt-24 max-w-[1400px] px-5 md:px-8">
-          <h2 className="font-display text-[clamp(2rem,5vw,3.6rem)] font-extrabold condensed">{t.listing.more}</h2>
+          <h2 className="h-section">{t.listing.more}</h2>
           <div className="mt-6 grid grid-cols-1 gap-6 xs:grid-cols-2 lg:grid-cols-4">
             {more.items
               .filter((x) => x.listing_id !== l.listing_id)

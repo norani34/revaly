@@ -1,5 +1,6 @@
 import {
   motion,
+  useInView,
   useMotionValue,
   useReducedMotion,
   useSpring,
@@ -52,18 +53,20 @@ export function SplitWords({
   inView?: boolean;
 }) {
   const words = text.split(' ');
-  const anim = { y: '0%' };
+  // Observe the whole phrase, not each word: a word starts hidden inside its mask, so the
+  // browser would report it as "never visible" (this broke Arabic titles).
+  const ref = useRef<HTMLSpanElement>(null);
+  const seen = useInView(ref, { once: true, margin: '-40px' });
+  const show = inView ? seen : true;
   return (
-    <span className={className} aria-label={text} role="text">
+    <span ref={ref} className={className} aria-label={text} role="text">
       {words.map((w, i) => (
         <span key={i} aria-hidden="true">
           <span className="mask-word inline-block overflow-hidden align-bottom" style={{ paddingBlock: '0.14em', marginBlock: '-0.14em' }}>
             <motion.span
               className="inline-block"
               initial={{ y: '110%' }}
-              {...(inView
-                ? { whileInView: anim, viewport: { once: true, margin: '-40px' } }
-                : { animate: anim })}
+              animate={show ? { y: '0%' } : { y: '110%' }}
               transition={{ delay: delay + i * stagger, duration: 0.85, ease: EASE }}
             >
               {w}

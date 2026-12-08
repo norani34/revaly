@@ -10,8 +10,7 @@ import { ScanCorners } from '../art/Doodles';
 import { asset } from '../../lib/asset';
 
 export function Hero({ stats }: { stats: { listings: number | null; free: number | null } }) {
-  const { t, lang, num } = useI18n();
-  const isAr = lang === 'ar';
+  const { t, num } = useI18n();
   const lines = t.home.lines;
 
   const renderLine = (line: string, i: number) => {
@@ -24,7 +23,7 @@ export function Hero({ stats }: { stats: { listings: number | null; free: number
           {lead}
           <span className="relative inline-block px-[0.06em]">
             <motion.span
-              className="absolute inset-x-0 bottom-[0.08em] top-[0.16em] -z-10 origin-left rounded-[0.14em] bg-accent rtl:origin-right"
+              className="absolute inset-x-0 bottom-[0.1em] top-[0.2em] -z-10 origin-left rounded-[0.18em] bg-accent rtl:origin-right"
               initial={{ scaleX: 0 }}
               animate={{ scaleX: 1 }}
               transition={{ delay: 0.75, duration: 0.7, ease: EASE }}
@@ -71,9 +70,7 @@ export function Hero({ stats }: { stats: { listings: number | null; free: number
 
           <h1
             id="hero-title"
-            className={`isolate mt-6 font-display font-extrabold ${
-              isAr ? 'text-[clamp(2.8rem,6.4vw,5.8rem)] leading-[1.18]' : 'condensed text-[clamp(2.9rem,6.5vw,6.6rem)] leading-[0.9] tracking-[-0.03em]'
-            }`}
+            className="h-hero isolate mt-6"
           >
             {lines.map((line, i) => (
               <span key={i} className="block overflow-hidden" style={{ paddingBlock: '0.06em 0.1em', marginBlock: '-0.06em -0.1em' }}>

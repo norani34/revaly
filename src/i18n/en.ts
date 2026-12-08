@@ -133,7 +133,7 @@ const en = {
 
   home: {
     kicker: 'Student marketplace · AR / EN · AI-assisted',
-    lines: ['YOUR CAMPUS.', 'YOUR MARKETPLACE.', 'YOUR RULES.'],
+    lines: ['Your campus.', 'Your marketplace.', 'Your rules.'],
     sub: 'Buy, sell, swap and donate laptops, books, calculators and lab gear with students near you — plus an AI lab that checks used laptops and shows its work.',
     searchLabel: 'Search the marketplace',
     searchPlaceholders: [
@@ -151,13 +151,13 @@ const en = {
     stickerFree: 'Free stuff inside',
     ctaBrowse: 'Browse the drop',
     ctaSell: 'Sell something',
-    marquee: ['BUY', 'SELL', 'SWAP', 'DONATE', 'REPEAT'],
+    marquee: ['Buy', 'Sell', 'Swap', 'Donate', 'Repeat'],
     modesTitle: 'Four ways to move stuff',
     modes: [
-      { key: 'buy', title: 'BUY', body: 'Second-hand study gear at student prices, from people on your campus.', cta: 'Browse' },
-      { key: 'sell', title: 'SELL', body: 'List in minutes. For laptops, get an explained AI price estimate first.', cta: 'Start a listing' },
-      { key: 'swap', title: 'SWAP', body: 'Say what you have and what you need. We look for a student who fits.', cta: 'Open exchange' },
-      { key: 'donate', title: 'DONATE', body: 'Give your old gear a second semester with someone who needs it.', cta: 'Give something' },
+      { key: 'buy', title: 'Buy', body: 'Second-hand study gear at student prices, from people on your campus.', cta: 'Browse' },
+      { key: 'sell', title: 'Sell', body: 'List in minutes. For laptops, get an explained AI price estimate first.', cta: 'Start a listing' },
+      { key: 'swap', title: 'Swap', body: 'Say what you have and what you need. We look for a student who fits.', cta: 'Open exchange' },
+      { key: 'donate', title: 'Donate', body: 'Give your old gear a second semester with someone who needs it.', cta: 'Give something' },
     ],
     catsKicker: 'Categories',
     catsTitle: 'Shop the syllabus',
@@ -170,14 +170,14 @@ const en = {
     statFree: 'free right now',
     statCats: 'categories',
     labKicker: 'AI Intelligence Studio',
-    labTitle: 'THE LAB',
+    labTitle: 'The AI Lab',
     labTitleSub: 'AI that shows its work.',
     labBody: 'Six tools built around one decision: is this used laptop right for me, at this price? Every result comes with what the model looked at — and it is always an estimate, never a guarantee.',
     labCta: 'Enter the lab',
     labVisualTag: 'Your photo goes here — the scan runs on real uploads only',
     exchangeKicker: 'Smart exchange',
-    exchangeTitleA: 'I HAVE',
-    exchangeTitleB: 'I NEED',
+    exchangeTitleA: 'I have',
+    exchangeTitleB: 'I need',
     exchangeBody: 'Post what you have and what you need. The matcher looks for students whose requests fit yours — then you decide whether to talk.',
     exchangeCta: 'Post a swap',
     donateKicker: 'Donations',
@@ -198,7 +198,7 @@ const en = {
 
   market: {
     kicker: 'The market',
-    title: 'THE MARKET',
+    title: 'The market',
     sub: '{n} listings from students',
     searchPlaceholder: 'What do you need this semester?',
     searchBtn: 'Search',
@@ -274,7 +274,7 @@ const en = {
 
   sell: {
     kicker: 'New listing',
-    title: 'DROP IT.',
+    title: 'List an item',
     steps: ['Type', 'Details', 'Specs', 'Photos', 'Review'],
     stepOf: 'Step {n} of {total}',
     modeQ: 'What do you want to do with it?',
@@ -331,7 +331,7 @@ const en = {
     errPhoto: 'Add at least one photo.',
     errFix: 'Fix the highlighted fields to continue.',
     uploadPartial: 'Some photos couldn’t be uploaded. Your listing is saved — you can add photos again later.',
-    successTitle: 'IT’S LIVE.',
+    successTitle: 'It’s live.',
     successBody: 'Your listing is published and visible in the market.',
     successView: 'View listing',
     successAnother: 'List another',
@@ -341,7 +341,7 @@ const en = {
 
   lab: {
     kicker: 'AI Intelligence Studio',
-    title: 'THE LAB',
+    title: 'The AI Lab',
     sub: 'Tools that help you judge a used laptop. Each one shows what it looked at and how sure it is — and says so when it can’t answer.',
     statusTitle: 'Service status',
     connected: 'Endpoint configured',
@@ -384,7 +384,7 @@ const en = {
   },
 
   damage: {
-    title: 'DAMAGE SCAN',
+    title: 'Damage scan',
     method: 'YOLO11s · object detection',
     what: 'Looks for visible external damage — such as scratches, cracks, dents and screen damage, depending on the classes the model was trained on. It cannot see batteries, internal faults or dead pixels.',
     pickListing: 'Your laptop listing',
@@ -410,7 +410,7 @@ const en = {
   },
 
   price: {
-    title: 'PRICE ESTIMATE',
+    title: 'Price estimate',
     method: 'XGBoost regressor + SHAP TreeExplainer',
     what: 'Estimates a used-market price from CPU, RAM, GPU, storage, age, condition and detected damage. SHAP then shows how much each input moved this particular estimate.',
     pickListing: 'Your laptop listing',
@@ -438,7 +438,7 @@ const en = {
   },
 
   suit: {
-    title: 'SUITABILITY',
+    title: 'Suitability',
     method: 'Purpose-based scoring · rules To Confirm',
     what: 'Pick what you need a laptop for. The service checks listed laptops against purpose-specific requirements and tells you why each one fits — or doesn’t.',
     purposeQ: 'I need a laptop for…',
@@ -454,7 +454,7 @@ const en = {
 
   compare: {
     kicker: 'Interactive comparison',
-    title: 'COMPARE',
+    title: 'Compare laptops',
     sub: 'Two laptops. Your purpose. No universal winner.',
     a: 'Laptop A',
     b: 'Laptop B',
@@ -479,8 +479,8 @@ const en = {
 
   exchange: {
     kicker: 'Smart exchange',
-    titleA: 'I HAVE',
-    titleB: 'I NEED',
+    titleA: 'I have',
+    titleB: 'I need',
     sub: 'Swap study gear with students who need what you have — and have what you need.',
     have: 'What I have',
     havePh: 'e.g. Heart anatomy model, Casio fx-991',
@@ -515,7 +515,7 @@ const en = {
 
   donate: {
     kicker: 'Donations',
-    title: 'GIVE IT A SECOND SEMESTER.',
+    title: 'Give it a second semester.',
     sub: 'Free study gear from students who’ve moved on. Take what you need, pass on what you don’t.',
     cta: 'Donate an item',
     browse: 'Browse free items',
@@ -556,7 +556,7 @@ const en = {
   },
 
   notFound: {
-    title: '404 — WRONG BUILDING.',
+    title: '404 — wrong building.',
     body: 'This page isn’t on the campus map.',
     cta: 'Back home',
   },

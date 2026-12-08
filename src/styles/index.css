@@ -81,7 +81,7 @@ html[lang="ar"] {
 
 :root {
   --dx: 1; /* horizontal direction multiplier: shadows, arrows, marquees */
-  --lh-display: 0.88;
+  --lh-display: 1.05;
   --lh-tight: 1.04;
   --lh-body: 1.58;
   --grid: rgb(30 38 28 / 0.06);
@@ -163,7 +163,7 @@ html[lang="ar"] {
 /* Bricolage's width axis — used for editorial English headlines.
    Alexandria has no width axis, so Arabic headlines are unaffected. */
 @utility condensed {
-  font-stretch: 78%;
+  font-stretch: 100%;
 }
 @utility leading-display {
   line-height: var(--lh-display);
@@ -178,6 +178,44 @@ html[lang="ar"] {
   letter-spacing: 0.07em;
   text-transform: uppercase;
   line-height: 1.3;
+}
+
+/* ── Heading scale: three calm sizes for the whole site (no giant, squeezed, all-caps type) ── */
+@utility h-hero {
+  font-family: var(--font-display);
+  font-weight: 750;
+  font-size: clamp(2.4rem, 4.8vw, 4.4rem);
+  line-height: 1.04;
+  letter-spacing: -0.028em;
+  text-wrap: balance;
+}
+@utility h-page {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2rem, 3.6vw, 3.1rem);
+  line-height: 1.08;
+  letter-spacing: -0.022em;
+  text-wrap: balance;
+}
+@utility h-section {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.65rem, 2.7vw, 2.4rem);
+  line-height: 1.12;
+  letter-spacing: -0.018em;
+  text-wrap: balance;
+}
+html[lang="ar"] .h-hero {
+  font-size: clamp(2.1rem, 4.2vw, 3.8rem);
+  line-height: 1.32;
+}
+html[lang="ar"] .h-page {
+  font-size: clamp(1.8rem, 3.2vw, 2.7rem);
+  line-height: 1.4;
+}
+html[lang="ar"] .h-section {
+  font-size: clamp(1.5rem, 2.4vw, 2.1rem);
+  line-height: 1.45;
 }
 
 /* ── Surfaces: crisp edge + short offset shadow (follows reading direction) ──

@@ -135,7 +135,7 @@ export function LabHeader({ title, method, what, accent = 'lime' }: { title: str
         <Icon name="arrow" size={14} className="rotate-180" /> {t.lab.back}
       </Link>
       <div className="mt-6 flex flex-wrap items-end justify-between gap-6">
-        <h1 className="font-display text-[clamp(3rem,9vw,7.5rem)] font-extrabold leading-display text-night-ink">{title}</h1>
+        <h1 className="h-page text-night-ink">{title}</h1>
         <span
           className={`mb-3 inline-flex items-center gap-2 rounded-full border-2 px-4 py-2 font-mono text-sm ${
             accent === 'lime' ? 'border-accent text-accent' : 'border-night-muted text-night-muted'

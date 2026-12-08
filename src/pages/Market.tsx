@@ -161,7 +161,7 @@ export default function Market() {
       <section className="relative -mt-[76px] overflow-hidden bg-bg-2 bg-graph pb-10 pt-[120px]">
         <div className="mx-auto max-w-[1400px] px-5 md:px-8">
           <div className="flex flex-wrap items-end justify-between gap-6">
-            <h1 className="font-display text-[clamp(3.6rem,12vw,10rem)] font-extrabold leading-display condensed">
+            <h1 className="h-page">
               <SplitWords text={t.market.title} />
             </h1>
             <p className="mb-4 rounded-full border-2 border-edge bg-accent px-4 py-1.5 font-display font-bold text-on-accent">

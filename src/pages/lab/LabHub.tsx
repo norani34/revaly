@@ -29,7 +29,7 @@ export default function LabHub() {
       <header className="grid gap-10 pt-6 lg:grid-cols-[1.3fr_1fr] lg:items-end">
         <div>
           <Kicker dark>{t.lab.kicker}</Kicker>
-          <h1 className="mt-5 font-display text-[clamp(5rem,18vw,15rem)] font-extrabold leading-display text-accent condensed">
+          <h1 className="mt-5 h-page text-accent">
             <SplitWords text={t.lab.title} />
           </h1>
           <p className="mt-4 max-w-2xl text-xl text-night-muted">{t.lab.sub}</p>

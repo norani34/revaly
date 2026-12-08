@@ -30,7 +30,7 @@ export default function Donate() {
         </div>
         <div className="relative mx-auto max-w-[1400px] px-5 md:px-8">
           <Kicker>{t.donate.kicker}</Kicker>
-          <h1 className="mt-5 max-w-[15ch] font-display text-[clamp(3.6rem,10vw,8.5rem)] font-extrabold leading-display condensed">
+          <h1 className="mt-5 max-w-[15ch] h-page">
             <SplitWords text={t.donate.title} />
           </h1>
           <p className="mt-6 max-w-xl text-xl font-medium">{t.donate.sub}</p>
@@ -62,7 +62,7 @@ export default function Donate() {
         </ol>
 
         <div className="mt-16 flex flex-wrap items-end justify-between gap-4">
-          <h2 className="font-display text-[clamp(2.4rem,6vw,4.5rem)] font-extrabold condensed">{t.donate.browse}</h2>
+          <h2 className="h-section">{t.donate.browse}</h2>
           <p className="flex items-center gap-2 text-sm text-muted">
             <Icon name="info" size={16} /> {t.donate.note}
           </p>

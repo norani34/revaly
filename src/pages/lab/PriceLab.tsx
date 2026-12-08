@@ -172,7 +172,7 @@ export default function PriceLab() {
           {phase === 'idle' && (
             <div className="relative overflow-hidden rounded-3xl border-2 border-dashed border-night-line p-8">
               <p className="label-mono text-night-muted">{t.price.estimate}</p>
-              <p className="mt-3 font-display text-[clamp(3rem,7vw,5.5rem)] font-extrabold leading-none text-night-ink/15" aria-hidden>
+              <p className="mt-3 h-section leading-none text-night-ink/15" aria-hidden>
                 EGP ———
               </p>
               <p className="mt-4 text-night-muted">{t.lab.contractNote}</p>
@@ -201,7 +201,7 @@ export default function PriceLab() {
               <motion.div key="res" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease: EASE }} className="space-y-5">
                 <section className="relative overflow-hidden rounded-3xl bg-accent p-7 text-on-accent card [--ps:var(--color-sage)]">
                   <p className="label-mono">{t.price.estimate}</p>
-                  <p className="mt-2 font-display text-[clamp(3rem,8vw,6rem)] font-extrabold leading-none condensed">{price(result.estimated_price, result.currency)}</p>
+                  <p className="mt-2 h-section leading-none">{price(result.estimated_price, result.currency)}</p>
                   <p className="mt-3 font-semibold">{t.price.advisory}</p>
                   {result.model_version && <p className="mt-1 font-mono text-xs opacity-70">model {result.model_version}</p>}
                   {asking != null && diffPct != null && (
