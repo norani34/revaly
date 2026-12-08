@@ -14,7 +14,7 @@ export function Logo({ dark = false }: { dark?: boolean }) {
       <span className="transition-transform duration-300 group-hover:-rotate-6">
         <RevalyMark size={40} tone={dark ? 'accent' : 'auto'} />
       </span>
-      <RevalyWordmark dark={dark} className="text-[1.35rem] leading-none sm:text-[1.6rem]" />
+      <RevalyWordmark dark={dark} className="text-[1.35rem] leading-none max-[379px]:hidden sm:text-[1.6rem]" />
     </Link>
   );
 }

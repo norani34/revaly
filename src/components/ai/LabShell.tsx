@@ -63,11 +63,11 @@ export function LaptopSelect({
 }) {
   const { t } = useI18n();
   return (
-    <div className="flex flex-col gap-2">
+    <div className="flex min-w-0 flex-col gap-2">
       <label htmlFor={id} className={`label-mono ${labelClass}`}>
         {label}
       </label>
-      <select id={id} className="field" value={value} onChange={(e) => onChange(e.target.value)}>
+      <select id={id} className="field min-w-0 truncate" value={value} onChange={(e) => onChange(e.target.value)}>
         {placeholder && <option value="">{placeholder}</option>}
         {data?.mine.length ? (
           <optgroup label={t.nav.dashboard}>

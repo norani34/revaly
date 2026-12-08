@@ -84,7 +84,7 @@ export default function Compare() {
 
       <div className="mx-auto max-w-[1400px] px-5 md:px-8">
         {/* Slots */}
-        <div className="relative -mt-8 grid gap-5 md:grid-cols-2">
+        <div className="relative -mt-8 grid grid-cols-[minmax(0,1fr)] gap-5 md:grid-cols-2">
           <Slot letter="A" color="var(--color-accent)" listing={la}>
             <LaptopSelect id="cmp-a" labelClass="text-muted" label={t.compare.a} value={a} onChange={setA} data={data} placeholder={t.compare.choose} />
           </Slot>
@@ -182,7 +182,7 @@ export default function Compare() {
 function Slot({ letter, color, listing, children }: { letter: string; color: string; listing: Listing | null; children: ReactNode }) {
   const { t } = useI18n();
   return (
-    <div className="relative rounded-[2rem] bg-surface p-5 card">
+    <div className="relative min-w-0 rounded-[2rem] bg-surface p-5 card">
       <span
         className="absolute -top-5 start-6 grid h-12 w-12 place-items-center rounded-xl border-[3px] border-edge font-display text-2xl font-extrabold"
         style={{ background: color }}
@@ -193,12 +193,12 @@ function Slot({ letter, color, listing, children }: { letter: string; color: str
       <AnimatePresence mode="wait">
         {listing ? (
           <motion.div key={listing.listing_id} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="mt-4 flex gap-4">
-            {listing.images?.[0] && <img src={listing.images[0].storage_key_or_url} alt="" className="h-24 w-32 shrink-0 rounded-xl border-2 border-edge object-cover" />}
+            {listing.images?.[0] && <img src={listing.images[0].storage_key_or_url} alt="" className="h-20 w-24 shrink-0 rounded-xl sm:h-24 sm:w-32 border-2 border-edge object-cover" />}
             <div className="min-w-0">
               <Link to={`/listing/${listing.listing_id}`} className="clamp-2 font-display text-lg font-bold hover:text-sage" dir="auto">
                 {listing.title}
               </Link>
-              <div className="mt-2 flex items-center gap-2">
+              <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1">
                 <ListingPrice l={listing} className="text-xl" />
                 <span className="text-sm text-muted">{t.conditions[listing.condition]}</span>
               </div>
@@ -260,12 +260,12 @@ function FactsTable({ a, b }: { a: Listing; b: Listing }) {
   return (
     <section className="rounded-[2rem] bg-surface p-5 card sm:p-7" aria-labelledby="facts-title">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 id="facts-title" className="font-display text-3xl font-extrabold">
+        <h2 id="facts-title" className="h-section">
           {t.compare.facts}
         </h2>
         <p className="label-mono text-muted">{t.compare.factsNote}</p>
       </div>
-      <div className="mt-6 grid grid-cols-[1fr_auto_1fr] text-sm sm:text-base" role="table">
+      <div className="mt-6 hidden grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] text-sm sm:grid sm:text-base" role="table">
         <div role="row" className="contents">
           <span role="columnheader" className="pb-3 font-display text-xl font-extrabold">
             A
@@ -292,7 +292,7 @@ function FactsTable({ a, b }: { a: Listing; b: Listing }) {
                     aria-hidden
                   />
                 )}
-                <span className="relative flex flex-wrap items-center gap-2 font-mono font-medium" dir="auto">
+                <span className="relative flex min-w-0 flex-wrap items-center gap-2 break-words font-mono font-medium" dir="auto">
                   {r.va ?? <span className="text-muted">{t.common.notProvided}</span>}
                   {leader === 'a' && <span className="rounded-full bg-ink px-2 py-0.5 font-display text-[0.7rem] font-bold text-accent">{r.tag}</span>}
                 </span>
@@ -303,7 +303,7 @@ function FactsTable({ a, b }: { a: Listing; b: Listing }) {
               <div role="cell" className="relative border-t-2 border-dashed border-line py-3 ps-3 text-end">
                 {both && (
                   <motion.span
-                    className="absolute inset-y-2 start-0 rounded-e-md bg-clay/70"
+                    className="absolute inset-y-2 start-0 rounded-e-md bg-sage/45"
                     initial={{ width: 0 }}
                     whileInView={{ width: `${(r.nb! / max) * 100}%` }}
                     viewport={{ once: true }}
@@ -311,7 +311,7 @@ function FactsTable({ a, b }: { a: Listing; b: Listing }) {
                     aria-hidden
                   />
                 )}
-                <span className="relative flex flex-wrap items-center justify-end gap-2 font-mono font-medium" dir="auto">
+                <span className="relative flex min-w-0 flex-wrap items-center justify-end gap-2 break-words font-mono font-medium" dir="auto">
                   {leader === 'b' && <span className="rounded-full bg-ink px-2 py-0.5 font-display text-[0.7rem] font-bold text-accent">{r.tag}</span>}
                   {r.vb ?? <span className="text-muted">{t.common.notProvided}</span>}
                 </span>
@@ -320,6 +320,29 @@ function FactsTable({ a, b }: { a: Listing; b: Listing }) {
           );
         })}
       </div>
+      {/* Phones: one row per attribute — label on top, A and B side by side */}
+      <dl className="mt-6 space-y-3 sm:hidden">
+        {rows.map((r) => {
+          const both = r.na != null && r.nb != null && r.better;
+          const leader = both && r.na !== r.nb ? ((r.better === 'high' ? r.na! > r.nb! : r.na! < r.nb!) ? 'a' : 'b') : null;
+          return (
+            <div key={r.label} className="rounded-2xl border border-line p-3">
+              <dt className="label-mono text-muted">{r.label}</dt>
+              <dd className="mt-2 grid grid-cols-2 gap-2 text-sm">
+                {(['a', 'b'] as const).map((side) => (
+                  <div key={side} className={`min-w-0 rounded-xl px-2.5 py-2 ${leader === side ? 'bg-accent-soft' : 'bg-bg-2'}`}>
+                    <span className="block font-display text-xs font-bold text-muted">{side.toUpperCase()}</span>
+                    <span className="block break-words font-mono font-medium" dir="auto">
+                      {(side === 'a' ? r.va : r.vb) ?? <span className="text-muted">{t.common.notProvided}</span>}
+                    </span>
+                    {leader === side && <span className="mt-1 inline-block rounded-full bg-ink px-2 py-0.5 font-display text-[0.7rem] font-bold text-bg">{r.tag}</span>}
+                  </div>
+                ))}
+              </dd>
+            </div>
+          );
+        })}
+      </dl>
     </section>
   );
 }
