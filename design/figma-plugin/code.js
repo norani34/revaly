@@ -131,35 +131,37 @@ async function buildCover(page) {
   return fr;
 }
 
-function buildDesignSystem(page, styles) {
+async function buildDesignSystem(page, styles) {
   var x0 = 0, y = 0;
   var title = text(page, 'Design system — “Soft campus”', 56, 'Bold', C.forest, x0, y);
   y += 110;
   text(page, 'Colour styles', 28, 'Bold', C.forest, x0, y); y += 60;
-  PALETTE.forEach(function (p, i) {
+  for (var pi = 0; pi < PALETTE.length; pi++) {
+    var p = PALETTE[pi], i = pi;
     var col = i % 6, row = Math.floor(i / 6);
     var gx = x0 + col * 260, gy = y + row * 230;
     var r = figma.createRectangle();
     r.resize(236, 140); r.cornerRadius = 22; r.x = gx; r.y = gy;
-    r.fillStyleId = styles.paint[p[1]].id;
-    r.strokes = solid(C.line); r.strokeWeight = 1;
     page.appendChild(r);
+    await r.setFillStyleIdAsync(styles.paint[p[1]].id);
+    r.strokes = solid(C.line); r.strokeWeight = 1;
     text(page, p[0].split(' / ')[1], 16, 'SemiBold', C.forest, gx, gy + 152, 236);
     text(page, C[p[1]], 14, 'Regular', C.muted, gx, gy + 178);
-  });
+  }
   y += 3 * 230 + 40;
   text(page, 'Text styles (Bricolage Grotesque — Arabic uses Alexandria + IBM Plex Sans Arabic on the site)', 28, 'Bold', C.forest, x0, y, 1500); y += 80;
-  styles.text.forEach(function (pair) {
-    var ts = pair[0], sp = pair[1];
+  for (var si = 0; si < styles.text.length; si++) {
+    var ts = styles.text[si][0], sp = styles.text[si][1];
     var t = figma.createText();
-    t.textStyleId = ts.id;
+    page.appendChild(t);
+    t.fontName = f(sp[2]);
     t.characters = sp[0] + ' — Your campus. Your marketplace.';
+    await t.setTextStyleIdAsync(ts.id);
     t.fills = solid(C.forest);
     t.x = x0; t.y = y;
-    page.appendChild(t);
     text(page, sp[1] + 'px · ' + sp[2], 14, 'Regular', C.muted, x0 + 1580, y + 6);
     y += Math.max(sp[1] * 1.4, 40) + 24;
-  });
+  }
   y += 40;
   text(page, 'Logo', 28, 'Bold', C.forest, x0, y); y += 70;
   var light = figma.createFrame(); light.name = 'Logo — light'; light.resize(720, 220); light.cornerRadius = 28; light.fills = solid(C.cream); light.x = x0; light.y = y; page.appendChild(light);
@@ -232,6 +234,14 @@ async function main() {
   var total = manifest.features.length;
   manifest.groups.forEach(function (g) { g.frames.forEach(function (fd) { total += fd.chunks.length; }); });
 
+  // Clean slate: remove anything a previous (or half-finished) run created.
+  var pagesNow = figma.root.children.slice();
+  for (var pr = 1; pr < pagesNow.length; pr++) pagesNow[pr].remove();
+  await figma.setCurrentPageAsync(pagesNow[0]);
+  pagesNow[0].children.slice().forEach(function (n) { n.remove(); });
+  (await figma.getLocalPaintStylesAsync()).forEach(function (st) { if (st.name.indexOf('ReValy/') === 0) st.remove(); });
+  (await figma.getLocalTextStylesAsync()).forEach(function (st) { if (st.name.indexOf('ReValy/') === 0) st.remove(); });
+
   var styles = makeStyles();
   var first = figma.root.children[0];
   first.name = 'Cover';
@@ -239,7 +249,7 @@ async function main() {
   await buildCover(first);
 
   var ds = figma.createPage(); ds.name = 'Design system';
-  buildDesignSystem(ds, styles);
+  await buildDesignSystem(ds, styles);
 
   var done = { n: 0 };
   for (var i = 0; i < manifest.groups.length; i++) {
