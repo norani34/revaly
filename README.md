@@ -4,6 +4,8 @@
 
 Every push to `main` rebuilds and redeploys the site automatically (GitHub Actions → GitHub Pages, see `.github/workflows/deploy.yml`).
 
+**Figma:** the `design/` folder holds full-length designs of every page plus a Figma plugin that builds the complete design file (cover, design system, all screens) in one click — see [`design/README.md`](design/README.md).
+
 Bilingual (English LTR / Arabic RTL) front end for the graduation project *AI-Assisted Educational Marketplace*.
 Students buy, sell, swap and donate study gear; an AI lab helps them judge used laptops.
 

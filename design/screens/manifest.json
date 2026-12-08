@@ -1,0 +1,604 @@
+{
+  "generated": "2026-12-08T21:15:57.419Z",
+  "groups": [
+    {
+      "id": "desktop-en",
+      "title": "Desktop — English",
+      "width": 1440,
+      "frames": [
+        {
+          "name": "Home",
+          "route": "/",
+          "height": 7381,
+          "chunks": [
+            {
+              "file": "desktop-en/01-home-1.jpg",
+              "y": 0,
+              "height": 4000
+            },
+            {
+              "file": "desktop-en/01-home-2.jpg",
+              "y": 4000,
+              "height": 3381
+            }
+          ]
+        },
+        {
+          "name": "Market",
+          "route": "/market",
+          "height": 4158,
+          "chunks": [
+            {
+              "file": "desktop-en/02-market-1.jpg",
+              "y": 0,
+              "height": 4000
+            },
+            {
+              "file": "desktop-en/02-market-2.jpg",
+              "y": 4000,
+              "height": 158
+            }
+          ]
+        },
+        {
+          "name": "Listing detail",
+          "route": "/listing/lst_103",
+          "height": 2399,
+          "chunks": [
+            {
+              "file": "desktop-en/03-listing-detail-1.jpg",
+              "y": 0,
+              "height": 2399
+            }
+          ]
+        },
+        {
+          "name": "Sell — new listing",
+          "route": "/sell",
+          "height": 1371,
+          "chunks": [
+            {
+              "file": "desktop-en/04-sell-new-listing-1.jpg",
+              "y": 0,
+              "height": 1371
+            }
+          ]
+        },
+        {
+          "name": "AI Lab",
+          "route": "/lab",
+          "height": 2734,
+          "chunks": [
+            {
+              "file": "desktop-en/05-ai-lab-1.jpg",
+              "y": 0,
+              "height": 2734
+            }
+          ]
+        },
+        {
+          "name": "Damage scan",
+          "route": "/lab/damage",
+          "height": 1464,
+          "chunks": [
+            {
+              "file": "desktop-en/06-damage-scan-1.jpg",
+              "y": 0,
+              "height": 1464
+            }
+          ]
+        },
+        {
+          "name": "Price estimate",
+          "route": "/lab/price",
+          "height": 1702,
+          "chunks": [
+            {
+              "file": "desktop-en/07-price-estimate-1.jpg",
+              "y": 0,
+              "height": 1702
+            }
+          ]
+        },
+        {
+          "name": "Suitability",
+          "route": "/lab/suitability",
+          "height": 1611,
+          "chunks": [
+            {
+              "file": "desktop-en/08-suitability-1.jpg",
+              "y": 0,
+              "height": 1611
+            }
+          ]
+        },
+        {
+          "name": "Compare",
+          "route": "/compare",
+          "height": 1735,
+          "chunks": [
+            {
+              "file": "desktop-en/09-compare-1.jpg",
+              "y": 0,
+              "height": 1735
+            }
+          ]
+        },
+        {
+          "name": "Exchange",
+          "route": "/exchange",
+          "height": 2347,
+          "chunks": [
+            {
+              "file": "desktop-en/10-exchange-1.jpg",
+              "y": 0,
+              "height": 2347
+            }
+          ]
+        },
+        {
+          "name": "Donate",
+          "route": "/donate",
+          "height": 2270,
+          "chunks": [
+            {
+              "file": "desktop-en/11-donate-1.jpg",
+              "y": 0,
+              "height": 2270
+            }
+          ]
+        },
+        {
+          "name": "My space — saved",
+          "route": "/dashboard?tab=saved",
+          "height": 1426,
+          "chunks": [
+            {
+              "file": "desktop-en/12-my-space-saved-1.jpg",
+              "y": 0,
+              "height": 1426
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "desktop-ar",
+      "title": "Desktop — Arabic (RTL)",
+      "width": 1440,
+      "frames": [
+        {
+          "name": "Home",
+          "route": "/",
+          "height": 7382,
+          "chunks": [
+            {
+              "file": "desktop-ar/01-home-1.jpg",
+              "y": 0,
+              "height": 4000
+            },
+            {
+              "file": "desktop-ar/01-home-2.jpg",
+              "y": 4000,
+              "height": 3382
+            }
+          ]
+        },
+        {
+          "name": "Market",
+          "route": "/market",
+          "height": 4212,
+          "chunks": [
+            {
+              "file": "desktop-ar/02-market-1.jpg",
+              "y": 0,
+              "height": 4000
+            },
+            {
+              "file": "desktop-ar/02-market-2.jpg",
+              "y": 4000,
+              "height": 212
+            }
+          ]
+        },
+        {
+          "name": "Listing detail",
+          "route": "/listing/lst_103",
+          "height": 2432,
+          "chunks": [
+            {
+              "file": "desktop-ar/03-listing-detail-1.jpg",
+              "y": 0,
+              "height": 2432
+            }
+          ]
+        },
+        {
+          "name": "AI Lab",
+          "route": "/lab",
+          "height": 2818,
+          "chunks": [
+            {
+              "file": "desktop-ar/04-ai-lab-1.jpg",
+              "y": 0,
+              "height": 2818
+            }
+          ]
+        },
+        {
+          "name": "Exchange",
+          "route": "/exchange",
+          "height": 2413,
+          "chunks": [
+            {
+              "file": "desktop-ar/05-exchange-1.jpg",
+              "y": 0,
+              "height": 2413
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "desktop-dark",
+      "title": "Dark mode",
+      "width": 1440,
+      "frames": [
+        {
+          "name": "Home",
+          "route": "/",
+          "height": 7381,
+          "chunks": [
+            {
+              "file": "desktop-dark/01-home-1.jpg",
+              "y": 0,
+              "height": 4000
+            },
+            {
+              "file": "desktop-dark/01-home-2.jpg",
+              "y": 4000,
+              "height": 3381
+            }
+          ]
+        },
+        {
+          "name": "Market",
+          "route": "/market",
+          "height": 4158,
+          "chunks": [
+            {
+              "file": "desktop-dark/02-market-1.jpg",
+              "y": 0,
+              "height": 4000
+            },
+            {
+              "file": "desktop-dark/02-market-2.jpg",
+              "y": 4000,
+              "height": 158
+            }
+          ]
+        },
+        {
+          "name": "Listing detail",
+          "route": "/listing/lst_101",
+          "height": 2423,
+          "chunks": [
+            {
+              "file": "desktop-dark/03-listing-detail-1.jpg",
+              "y": 0,
+              "height": 2423
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mobile-en",
+      "title": "Mobile — English",
+      "width": 390,
+      "frames": [
+        {
+          "name": "Home",
+          "route": "/",
+          "height": 12657,
+          "chunks": [
+            {
+              "file": "mobile-en/01-home-1.jpg",
+              "y": 0,
+              "height": 2000
+            },
+            {
+              "file": "mobile-en/01-home-2.jpg",
+              "y": 2000,
+              "height": 2000
+            },
+            {
+              "file": "mobile-en/01-home-3.jpg",
+              "y": 4000,
+              "height": 2000
+            },
+            {
+              "file": "mobile-en/01-home-4.jpg",
+              "y": 6000,
+              "height": 2000
+            },
+            {
+              "file": "mobile-en/01-home-5.jpg",
+              "y": 8000,
+              "height": 2000
+            },
+            {
+              "file": "mobile-en/01-home-6.jpg",
+              "y": 10000,
+              "height": 2000
+            },
+            {
+              "file": "mobile-en/01-home-7.jpg",
+              "y": 12000,
+              "height": 657
+            }
+          ]
+        },
+        {
+          "name": "Market",
+          "route": "/market",
+          "height": 13530,
+          "chunks": [
+            {
+              "file": "mobile-en/02-market-1.jpg",
+              "y": 0,
+              "height": 2000
+            },
+            {
+              "file": "mobile-en/02-market-2.jpg",
+              "y": 2000,
+              "height": 2000
+            },
+            {
+              "file": "mobile-en/02-market-3.jpg",
+              "y": 4000,
+              "height": 2000
+            },
+            {
+              "file": "mobile-en/02-market-4.jpg",
+              "y": 6000,
+              "height": 2000
+            },
+            {
+              "file": "mobile-en/02-market-5.jpg",
+              "y": 8000,
+              "height": 2000
+            },
+            {
+              "file": "mobile-en/02-market-6.jpg",
+              "y": 10000,
+              "height": 2000
+            },
+            {
+              "file": "mobile-en/02-market-7.jpg",
+              "y": 12000,
+              "height": 1530
+            }
+          ]
+        },
+        {
+          "name": "Listing detail",
+          "route": "/listing/lst_101",
+          "height": 5388,
+          "chunks": [
+            {
+              "file": "mobile-en/03-listing-detail-1.jpg",
+              "y": 0,
+              "height": 2000
+            },
+            {
+              "file": "mobile-en/03-listing-detail-2.jpg",
+              "y": 2000,
+              "height": 2000
+            },
+            {
+              "file": "mobile-en/03-listing-detail-3.jpg",
+              "y": 4000,
+              "height": 1388
+            }
+          ]
+        },
+        {
+          "name": "Sell",
+          "route": "/sell",
+          "height": 2241,
+          "chunks": [
+            {
+              "file": "mobile-en/04-sell-1.jpg",
+              "y": 0,
+              "height": 2000
+            },
+            {
+              "file": "mobile-en/04-sell-2.jpg",
+              "y": 2000,
+              "height": 241
+            }
+          ]
+        },
+        {
+          "name": "AI Lab",
+          "route": "/lab",
+          "height": 5403,
+          "chunks": [
+            {
+              "file": "mobile-en/05-ai-lab-1.jpg",
+              "y": 0,
+              "height": 2000
+            },
+            {
+              "file": "mobile-en/05-ai-lab-2.jpg",
+              "y": 2000,
+              "height": 2000
+            },
+            {
+              "file": "mobile-en/05-ai-lab-3.jpg",
+              "y": 4000,
+              "height": 1403
+            }
+          ]
+        },
+        {
+          "name": "Compare",
+          "route": "/compare",
+          "height": 3400,
+          "chunks": [
+            {
+              "file": "mobile-en/06-compare-1.jpg",
+              "y": 0,
+              "height": 2000
+            },
+            {
+              "file": "mobile-en/06-compare-2.jpg",
+              "y": 2000,
+              "height": 1400
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mobile-ar",
+      "title": "Mobile — Arabic (RTL)",
+      "width": 390,
+      "frames": [
+        {
+          "name": "Home",
+          "route": "/",
+          "height": 12548,
+          "chunks": [
+            {
+              "file": "mobile-ar/01-home-1.jpg",
+              "y": 0,
+              "height": 2000
+            },
+            {
+              "file": "mobile-ar/01-home-2.jpg",
+              "y": 2000,
+              "height": 2000
+            },
+            {
+              "file": "mobile-ar/01-home-3.jpg",
+              "y": 4000,
+              "height": 2000
+            },
+            {
+              "file": "mobile-ar/01-home-4.jpg",
+              "y": 6000,
+              "height": 2000
+            },
+            {
+              "file": "mobile-ar/01-home-5.jpg",
+              "y": 8000,
+              "height": 2000
+            },
+            {
+              "file": "mobile-ar/01-home-6.jpg",
+              "y": 10000,
+              "height": 2000
+            },
+            {
+              "file": "mobile-ar/01-home-7.jpg",
+              "y": 12000,
+              "height": 548
+            }
+          ]
+        },
+        {
+          "name": "Market",
+          "route": "/market",
+          "height": 13561,
+          "chunks": [
+            {
+              "file": "mobile-ar/02-market-1.jpg",
+              "y": 0,
+              "height": 2000
+            },
+            {
+              "file": "mobile-ar/02-market-2.jpg",
+              "y": 2000,
+              "height": 2000
+            },
+            {
+              "file": "mobile-ar/02-market-3.jpg",
+              "y": 4000,
+              "height": 2000
+            },
+            {
+              "file": "mobile-ar/02-market-4.jpg",
+              "y": 6000,
+              "height": 2000
+            },
+            {
+              "file": "mobile-ar/02-market-5.jpg",
+              "y": 8000,
+              "height": 2000
+            },
+            {
+              "file": "mobile-ar/02-market-6.jpg",
+              "y": 10000,
+              "height": 2000
+            },
+            {
+              "file": "mobile-ar/02-market-7.jpg",
+              "y": 12000,
+              "height": 1561
+            }
+          ]
+        },
+        {
+          "name": "Listing detail",
+          "route": "/listing/lst_103",
+          "height": 5364,
+          "chunks": [
+            {
+              "file": "mobile-ar/03-listing-detail-1.jpg",
+              "y": 0,
+              "height": 2000
+            },
+            {
+              "file": "mobile-ar/03-listing-detail-2.jpg",
+              "y": 2000,
+              "height": 2000
+            },
+            {
+              "file": "mobile-ar/03-listing-detail-3.jpg",
+              "y": 4000,
+              "height": 1364
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "features": [
+    {
+      "name": "Quick search (Ctrl+K)",
+      "file": "features/01.jpg",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "name": "Share a listing",
+      "file": "features/02.jpg",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "name": "Mobile menu",
+      "file": "features/03.jpg",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "name": "Damage scan — honest \"not connected\" state",
+      "file": "features/04.jpg",
+      "width": 1440,
+      "height": 900
+    }
+  ]
+}

@@ -34,7 +34,7 @@ function StatusChip() {
         <span className={`pulse-ring absolute h-2.5 w-2.5 rounded-full ${preview ? 'bg-clay' : 'bg-sage'}`} />
         <span className={`relative h-2.5 w-2.5 rounded-full ${preview ? 'bg-clay' : 'bg-sage'}`} />
       </span>
-      <span className="hidden whitespace-nowrap md:inline">{preview ? t.status.preview : t.status.live}</span>
+      <span className="hidden whitespace-nowrap xl:inline">{preview ? t.status.preview : t.status.live}</span>
     </button>
   );
 }
@@ -103,7 +103,7 @@ export function Nav() {
               </kbd>
             </button>
             {compare.length > 0 && (
-              <Link to="/compare" className="hidden h-10 items-center gap-1.5 rounded-xl bg-forest px-3 font-display text-sm font-bold text-accent sm:flex" title={t.nav.compare}>
+              <Link to="/compare" className="hidden h-10 items-center gap-1.5 rounded-xl bg-forest px-3 font-display text-sm font-bold text-accent xl:flex" title={t.nav.compare}>
                 <Icon name="compare" size={16} /> {compare.length}/2
               </Link>
             )}
